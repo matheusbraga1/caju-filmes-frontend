@@ -1,0 +1,56 @@
+<div class="login-container">
+    <div class="login-card">
+        <h1 class="login-title">Entrar</h1>
+
+        @if (errorMessage()) {
+            <div class="alert alert--error">
+                {{ errorMessage() }}
+            </div>
+        }
+
+        <form [formGroup]="form" (ngSubmit)="onSubmit()">
+            <div class="form-group">
+                <label for="email">E-mail</label>
+                <input 
+                    name="email"
+                    type="email"
+                    formControlName="email"
+                    placeholder="seu@email.com"
+                    [class.input--error]="emailField?.invalid && emailField?.touched"
+                />
+                @if (emailField?.invalid && emailField?.touched) {
+                    <span class="field-error">
+                        @if (emailField?.hasError('required')) { E-mail obrigatório. }
+                        @if (emailField?.hasError('email')) { E-mail inválido. }
+                    </span>
+                }
+            </div>
+
+            <div class="form-group">
+                <label for="password">Senha</label>
+                <input 
+                name="password"
+                type="password"
+                formControlName="password"
+                placeholder="Insira sua senha aqui"
+                [class.input--error]="passwordField?.invalid && passwordField?.touched" 
+                />
+                @if (passwordField?.invalid && passwordField?.touched) {
+                    <span class="field-error">
+                        @if (passwordField?.hasError('required')) { Senha obrigatória. }
+                        @if (passwordField?.hasError('password')) { Mínimo de 6 caracteres. }
+                    </span>
+                }
+            </div>
+
+            <button type="submit" class="btn btn--primary" [disabled]="isLoading()">
+                @if (isLoading()) { Entrando... } @else { Entrar }
+            </button>
+        </form>
+
+        <p class="login-footer">
+            Não tem conta?
+            <a routerLink="/register">Cadastre-se</a>
+        </p>
+    </div>
+</div>
