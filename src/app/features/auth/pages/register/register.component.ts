@@ -87,4 +87,9 @@ export class RegisterComponent {
 
     this.submitTrigger.set(this.form.getRawValue());
   }
+
+  get nameField() { return this.form.get('name'); }
+  get emailField() { return this.form.get('email'); }
+  get passwordField() { return this.form.get('password'); }
+  get birthDateField() { return this.form.get('birthDate'); }
 }

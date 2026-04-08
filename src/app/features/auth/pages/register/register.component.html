@@ -1,1 +1,102 @@
-<p>register works!</p>
+<main class="register-container">
+  <section class="register-card" aria-labelledby="register-title">
+    <h1 id="register-title" class="register-title">Registrar</h1>
+        
+    @if (errorMassage()) {
+      <p class="alert alert--error" role="alert">
+        {{ errorMassage() }}
+      </p>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+      <div class="form-group">
+        <label for="name">Nome</label>
+        <input
+          id="name"
+          name="name" 
+          type="text"
+          formControlName="name"
+          placeholder="Insira seu nome"
+          [attr.aria-invalid]="nameField?.invalid"
+          aria-describedby="name-error"
+          [class.input--error]="nameField?.invalid"
+        />
+        @if (nameField?.invalid) {
+          <span id="name-error" class="field-error" role="alert">
+            @if (nameField?.hasError('required')) { Nome obrigatório. }
+            @if (nameField?.hasError('minLength')) { O nome deve ter no mínimo 5 caracteres. }
+          </span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="email">E-mail</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          formControlName="email"
+          placeholder="seu@email.com"
+          autocomplete="email"
+          [attr.aria-invalid]="emailField?.invalid"
+          aria-describedby="email-error"
+          [class.input--error]="emailField?.invalid"
+        />
+        @if (emailField?.invalid) {
+          <span id="email-error" class="field-error" role="alert">
+            @if (emailField?.hasError('required')) { E-mail obrigatório. }
+            @if (emailField?.hasError('email'))    { E-mail inválido. }
+          </span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="password">Senha</label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          formControlName="password"
+          placeholder="Insira sua senha aqui"
+          autocomplete="current-password"
+          [attr.aria-invalid]="passwordField?.invalid"
+          aria-describedby="password-error"
+          [class.input--error]="passwordField?.invalid"
+        />
+        @if (passwordField?.invalid) {
+          <span id="password-error" class="field-error" role="alert">
+            @if (passwordField?.hasError('required'))  { Senha obrigatória. }
+          </span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="email">Data de nascimento</label>
+        <input
+          id="birthDate"
+          name="birthDate"
+          type="date"
+          formControlName="birthDate"
+          placeholder="Insira sua data de nascimento"
+          [attr.aria-invalid]="birthDateField?.invalid"
+          aria-describedby="birthDate-error"
+          [class.input--error]="birthDateField?.invalid"
+        />
+        @if (emailField?.invalid) {
+          <span id="birthDate-error" class="field-error" role="alert">
+            @if (birthDateField?.hasError('required')) { Data de nascimento obrigatória. }
+          </span>
+        }
+      </div>
+
+      <button type="submit" class="btn btn--primary" [disabled]="isLoading()">
+        @if (isLoading()) { Entrando... } @else { Registrar }
+      </button>
+    </form>
+
+    <p class="login-footer">
+      Já possui uma conta?
+      <a routerLink="/login">Login</a>
+    </p>
+  </section>
+</main>
